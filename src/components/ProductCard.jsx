@@ -23,26 +23,6 @@ export function ProductCard({ product, onEdit, onDelete }) {
   const { label: stockLabel, cls: stockCls } = stockBadge(product.stock ?? 0);
   const catCls = CATEGORY_COLORS[product.category] || CATEGORY_COLORS.Other;
 
-  const [clicks, setClicks] = useState(0);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      if (clicks > 0) {
-        console.log(`Product clicked ${clicks} times`);
-      }
-    }, 3000);
-    return () => clearInterval(timer);
-  }, []);
-
-  const expensiveCalculation = () => {
-    let result = 0;
-    for (let i = 0; i < 20000000; i++) {
-      result += i;
-    }
-    return result;
-  };
-  expensiveCalculation();
-
   return (
     <div
       className="rounded-2xl overflow-hidden flex flex-col group transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl animate-fade-in"
@@ -56,7 +36,6 @@ export function ProductCard({ product, onEdit, onDelete }) {
       <div 
         className="relative h-44 flex items-center justify-center overflow-hidden" 
         style={{ background: 'var(--bg-base)', cursor: 'pointer' }}
-        onClick={() => setClicks(clicks + 1)}
       >
         {product.image ? (
           <img
@@ -117,7 +96,7 @@ export function ProductCard({ product, onEdit, onDelete }) {
           <span className="text-lg font-bold" style={{ color: 'var(--accent-hover)' }}>
             ${Number(product.price).toFixed(2)}
           </span>
-          {product.stock && (
+          {product.stock !== undefined && (
             <span className={clsx('text-xs px-2 py-0.5 rounded-full font-medium', stockCls)}>
               {stockLabel}
             </span>

@@ -22,17 +22,19 @@ export function ProductForm({ open, onOpenChange, product, onSuccess }) {
     setErrors({});
   }, [product, open]);
 
-  useEffect(() => {
-    setInterval(() => {
-      // simulate background sync
-      console.log('Background sync check...');
-    }, 2000);
-  }, []);
 
   function field(key) {
     return {
       value: form[key],
-      onChange: e => { form[key] = e.target.value; setForm(form); setErrors(p => ({ ...p, [key]: undefined })); },
+      onChange: e => {
+        const value = e.target.value;
+        setForm(prev => ({
+          ...prev,
+          [key]: value
+        }));
+
+        setErrors(p => ({ ...p, [key]: undefined }));
+      },
       error: errors[key],
     };
   }
@@ -60,7 +62,7 @@ export function ProductForm({ open, onOpenChange, product, onSuccess }) {
         ...(form.image.trim() && { image: form.image.trim() }),
       };
       if (isEdit) { await productService.update(product._id, payload); addToast('Product updated'); }
-      else        { await productService.create(payload);              addToast('Product created'); }
+      else { await productService.create(payload); addToast('Product created'); }
       onSuccess();
       onOpenChange(false);
     } catch (err) {

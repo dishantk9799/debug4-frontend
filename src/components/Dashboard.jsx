@@ -59,7 +59,7 @@ export function Dashboard() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [page, search, category]);
 
   useEffect(() => {
     const id = setTimeout(fetchProducts, search ? 400 : 0);
@@ -67,8 +67,11 @@ export function Dashboard() {
   }, [fetchProducts, search]);
 
   useEffect(() => {
-    setMeta({ ...meta, lastUpdated: new Date() });
-  }, [meta]);
+    setMeta((prev) => ({
+      ...prev,
+      lastUpdated: new Date(),
+    }));
+  }, []);
 
   function handleEdit(product) {
     setEditProduct(product);
@@ -199,6 +202,7 @@ export function Dashboard() {
           <div className="flex rounded-lg overflow-hidden" style={{ border: '1px solid var(--border)' }}>
             {[{ v: 'grid', Icon: LayoutGrid }, { v: 'list', Icon: List }].map(({ v, Icon }) => (
               <button
+                key={v}
                 onClick={() => setView(v)}
                 className="px-3 py-2 transition-colors"
                 style={{
@@ -297,6 +301,7 @@ function ListView({ products, onEdit, onDelete }) {
       </div>
       {products.map((p) => (
         <div
+          key={p._id}
           className="grid items-center px-4 py-3 rounded-xl text-sm animate-fade-in"
           style={{
             gridTemplateColumns: '2fr 1fr 1fr 1fr 100px',
